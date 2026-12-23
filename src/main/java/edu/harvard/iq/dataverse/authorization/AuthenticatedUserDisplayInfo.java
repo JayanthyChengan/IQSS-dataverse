@@ -19,6 +19,7 @@ public class AuthenticatedUserDisplayInfo extends RoleAssigneeDisplayInfo {
     private String position;
     private String affiliation;
     private String orcid;
+    private String affiliationRor;
 
     /*
      * @todo Shouldn't we persist the displayName too? It still exists on the
@@ -52,6 +53,7 @@ public class AuthenticatedUserDisplayInfo extends RoleAssigneeDisplayInfo {
      */
     public AuthenticatedUserDisplayInfo( AuthenticatedUserDisplayInfo src ) {
         this( src.getFirstName(), src.getLastName(), src.getEmailAddress(), src.getAffiliation(), src.getPosition(), src.getOrcid());
+        this.affiliationRor = src.getAffiliationRor();
     }
     
     public String getLastName() {
@@ -128,6 +130,14 @@ public class AuthenticatedUserDisplayInfo extends RoleAssigneeDisplayInfo {
 
     public String getOrcid() {
         return orcid;
+    }
+
+    public String getAffiliationRor() {
+        return affiliationRor;
+    }
+
+    public void setAffiliationRor(String affiliationRor) {
+        this.affiliationRor = affiliationRor;
     }
 
     public String getOrcidForDisplay() {
